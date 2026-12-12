@@ -10,6 +10,12 @@ Unofficial: not made, endorsed or supported by Sequential or M-VAVE. Install at 
 
 **Handbuch (Deutsch):** [docs/HANDBUCH.md](docs/HANDBUCH.md) · **In the browser:** [emulator](https://swtdr34mz-afk.github.io/PROBLEM-6/emu/)
 
+## v1.8.0: PROGRAM CHANGE
+
+<!-- no-announce -->
+PROGRAM CHANGE picks the preset, as in every swtdr34mz FM-1 firmware. The knobs keep the Prophet-6's CC numbers.
+(Thanks eighthblackbird for the wish!)
+
 ## Install
 
 Download `problem6-1.0.fwsc` (or the newest) from [Releases](https://github.com/swtdr34mz-afk/PROBLEM-6/releases)
@@ -272,6 +278,9 @@ the sound of the track on screen (the sequencer's track 1 or 2), on the MIDI cha
 | 119 | DELAY TONE |  |
 | 120 | ALL SOUND OFF |  |
 | 123 | ALL NOTES OFF |  |
+
+**PROGRAM CHANGE** (v1.8) 0..n picks the preset (1 = the second, and so on) for the track on screen. The other
+swtdr34mz FM-1 firmwares put their knobs on CC 20 up, four a page; PROBLEM 6 keeps the Prophet-6's numbers above.
 
 ## The presets
 
