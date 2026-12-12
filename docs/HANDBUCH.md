@@ -160,3 +160,7 @@ und sieben gehaltenen Tönen prüfen.
 
 PROBLEM 6 ist ein unabhängiges, inoffizielles Projekt und steht in keiner Verbindung zu Sequential LLC oder Focusrite.
 „Prophet“ und „Prophet-6“ sind Marken ihrer Inhaber und werden nur genannt, um die Kompatibilität zu beschreiben.
+
+## PROGRAM CHANGE
+
+**PROGRAM CHANGE** 0..n wählt das Preset (1 = das zweite usw.) für die Spur auf dem Bildschirm. Die anderen swtdr34mz-FM-1-Firmwares legen ihre Regler auf CC 20 aufwärts, vier pro Seite; PROBLEM 6 behält die CC-Nummern des Prophet-6.

@@ -44,6 +44,7 @@ jobs:
           build/host/problem6_host tests/split.txt build/host
           build/host/problem6_host tests/tracks.txt build/host
           build/host/problem6_host tests/cc.txt build/host
+          build/host/problem6_host tests/midi.txt build/host
 
       - name: JieLi toolchain
         run: fm1-base/tools/get_toolchain.sh "$HOME/.jieli"

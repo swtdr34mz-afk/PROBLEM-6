@@ -1,0 +1,10 @@
+# PROGRAM CHANGE (every swtdr34mz FM-1 firmware: it picks the preset); the knobs keep the Prophet-6's CCs (tests/cc.txt)
+#   build/host/problem6_host tests/midi.txt build/host
+wait 3000
+expect cur 0
+midi C0 02 00
+wait 50
+expect cur 2
+midi C0 00 00
+wait 50
+expect cur 0

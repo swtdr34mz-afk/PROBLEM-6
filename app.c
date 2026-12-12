@@ -1124,6 +1124,7 @@ static const uint8_t CC_MAP[][2] = {
 /* the MIDI's interrupt keeps a CC's latest value per knob; the main loop turns the knobs (a fast sweep: only its
  * newest value, once a loop) */
 static volatile uint8_t cc_new[NPARAM];  /* 0..127, or 255: nothing new */
+static volatile int8_t pc_req = -1;      /* PROGRAM CHANGE 0..: a preset into the track (from the tick) */
 static int cc_param(int cc)
 {
     uint32_t i;
@@ -1409,6 +1410,14 @@ static void preset_browse(int32_t e)
     ui.redraw = 1;
 }
 
+static void preset_browse_to(int c)     /* PROGRAM CHANGE: straight to preset C */
+{
+    preset_load(c);
+    dirty();
+    app_say("PRESET", ed.name);
+    ui.redraw = 1;
+}
+
 static void rec_toggle(void)
 {
     ui.rec = (uint8_t)!ui.rec;
@@ -1620,6 +1629,12 @@ static void input(void)
         else
             preset_browse(e);
     }
+    if (pc_req >= 0) {                   /* PROGRAM CHANGE: the preset */
+        int p = pc_req;
+        pc_req = -1;
+        if (p != CUR && !ui.save_down)
+            preset_browse_to(p);
+    }
     {                                    /* MIDI CCs: the knobs */
         int k;
         for (k = 0; k < NPARAM; k++) {
@@ -1738,6 +1753,9 @@ void app_tick(void)
             eng_press(SRC_KEY_ID((int)d1), (float)d2 * (1.0f / 127.0f));
         } else if (type == 0xE0u) {
             eng_bend((float)((int)(d1 | d2 << 7) - 8192) * (1.0f / 8192.0f));
+        } else if (type == 0xC0u) {        /* PROGRAM CHANGE: the preset, in app_frame */
+            if (d1 < NPRESETS)
+                pc_req = (int8_t)d1;
         } else if (type == 0xB0u) {
             int k = cc_param((int)d1);
             if (k >= 0)                    /* a knob, from a controller: the current track's sound */
@@ -2740,6 +2758,10 @@ void app_backup_restored(void)
 #ifdef PLAT_HOST
 int app_expect(const char *what, int *got)
 {
+    if (!strcmp(what, "cur")) {
+        *got = CUR;
+        return 1;
+    }
     if (!strcmp(what, "page"))
         *got = ui.page;
     else if (!strncmp(what, "p", 1) && what[1] >= '0' && what[1] <= '9')   /* p12: the sound's parameter 12 */
